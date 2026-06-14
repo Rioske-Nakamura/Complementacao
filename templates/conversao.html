@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h2>🔢 Conversor de Bases</h2>
+    <p>Decimal ↔ Binário ↔ Hexadecimal</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="form-card">
+    <form method="POST">
+      <label>Valor</label>
+      <input type="text" name="valor" placeholder="Ex: 175" required>
+      <label>Base de Origem</label>
+      <select name="origem">
+        <option value="decimal">Decimal (base 10)</option>
+        <option value="binario">Binário (base 2)</option>
+        <option value="hexadecimal">Hexadecimal (base 16)</option>
+      </select>
+      <button type="submit">Converter</button>
+    </form>
+  </div>
+
+  {% if resultado %}
+  <div class="resultados-section">
+    <h3>Histórico de conversões</h3>
+
+    {% if resultado.erro %}
+    <div class="res-card">
+      <div class="res-card-header" style="background: linear-gradient(90deg,#c62828,#b71c1c);">
+        ⚠️ Erro na conversão
+      </div>
+      <div class="res-card-body">
+        <p>{{ resultado.erro }}</p>
+      </div>
+    </div>
+    {% else %}
+    {% for item in resultado %}
+    <div class="res-card">
+      <div class="res-card-header">
+        🔄 Conversão <span class="badge">#{{ item.id }}</span>
+      </div>
+      <div class="res-card-body">
+        <div class="conv-badges">
+          <div class="conv-badge dec">
+            <div class="badge-label">Decimal</div>
+            <div class="badge-val">{{ item.decimal }}</div>
+          </div>
+          <div class="conv-badge bin">
+            <div class="badge-label">Binário</div>
+            <div class="badge-val">{{ item.binario }}</div>
+          </div>
+          <div class="conv-badge hex">
+            <div class="badge-label">Hexadecimal</div>
+            <div class="badge-val">{{ item.hexadecimal }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

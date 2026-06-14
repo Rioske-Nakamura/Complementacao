@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block conteudo %}
+
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h2>🧪 Blend de Fertilizante</h2>
+    <p>Resolve sistema linear 3×3 para mistura ideal de NPK</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="form-card">
+    <form method="POST">
+      <label>N desejado (kg/ha)</label>
+      <input type="number" step="0.01" name="n" placeholder="Ex: 80" required>
+      <label>P desejado (kg/ha)</label>
+      <input type="number" step="0.01" name="p" placeholder="Ex: 40" required>
+      <label>K desejado (kg/ha)</label>
+      <input type="number" step="0.01" name="k" placeholder="Ex: 60" required>
+      <button type="submit">Calcular Blend</button>
+    </form>
+  </div>
+
+  {% if resultado %}
+  <div class="resultados-section">
+    <h3>Histórico de cálculos</h3>
+    {% for item in resultado %}
+    <div class="res-card">
+      <div class="res-card-header">
+        ⚗️ Blend <span class="badge">#{{ item.id }}</span>
+      </div>
+      <div class="res-card-body">
+        <div class="res-stats">
+          <div class="res-stat">
+            <div class="stat-label">Ureia</div>
+            <div class="stat-value">{{ item.ureia }} kg/ha</div>
+          </div>
+          <div class="res-stat">
+            <div class="stat-label">Superfosfato</div>
+            <div class="stat-value">{{ item.superfosfato }} kg/ha</div>
+          </div>
+          <div class="res-stat">
+            <div class="stat-label">KCl</div>
+            <div class="stat-value">{{ item.kcl }} kg/ha</div>
+          </div>
+          <div class="res-stat destaque">
+            <div class="stat-label">Determinante</div>
+            <div class="stat-value">{{ item.determinante }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

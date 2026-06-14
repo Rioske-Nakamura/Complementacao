@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroCalc Web</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">🌱 AgroCalc Web</div>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="/">Início</a></li>
+                <li><a href="/custo">Custo</a></li>
+                <li><a href="/financiamento">Financiamento</a></li>
+                <li><a href="/conversao">Conversor</a></li>
+                <li><a href="/blend">Blend NPK</a></li>
+                <li><a href="/matrizes">Talhões</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block conteudo %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>AgroCalc Web &copy; 2025 — Projeto Integrador</p>
+    </footer>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks  = document.getElementById('nav-links');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('ativo');
+            navLinks.classList.toggle('aberto');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<section class="hero">
+    <h1>Bem-vindo ao AgroCalc Web</h1>
+    <p>Ferramentas digitais para o produtor rural moderno.</p>
+    <div class="hero-links">
+        <a href="/custo">Custo de Produção</a>
+        <a href="/financiamento">Financiamento</a>
+        <a href="/conversao">Conversor</a>
+        <a href="/blend">Blend NPK</a>
+        <a href="/matrizes">Talhões</a>
+    </div>
+</section>
+
+<section class="cards-grid">
+    <a class="card" href="/custo">
+        <div class="card-icon">💰</div>
+        <h3>Custo de Produção</h3>
+        <p>Calcula o custo total e o ponto de equilíbrio da lavoura usando função afim.</p>
+    </a>
+    <a class="card" href="/financiamento">
+        <div class="card-icon">🏦</div>
+        <h3>Financiamento Agrícola</h3>
+        <p>Simula parcelas de financiamento de máquinas com juros compostos (PMT).</p>
+    </a>
+    <a class="card" href="/conversao">
+        <div class="card-icon">🔢</div>
+        <h3>Conversor de Bases</h3>
+        <p>Converte valores entre decimal, binário e hexadecimal para sensores de campo.</p>
+    </a>
+    <a class="card" href="/blend">
+        <div class="card-icon">🧪</div>
+        <h3>Blend de Fertilizante</h3>
+        <p>Resolve sistema linear NPK para calcular a mistura ideal de fertilizantes.</p>
+    </a>
+    <a class="card" href="/matrizes">
+        <div class="card-icon">🗺️</div>
+        <h3>Mapa de Talhões</h3>
+        <p>Mapa de produtividade por setor usando matrizes NumPy com médias e totais.</p>
+    </a>
+</section>
+
+{% endblock %}

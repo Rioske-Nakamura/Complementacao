@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block conteudo %}
+
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <h2>💰 Custo de Produção</h2>
+    <p>Calcula o custo total e o ponto de equilíbrio da lavoura</p>
+    <div class="divider"></div>
+  </div>
+
+  <div class="form-card">
+    <form method="POST">
+      <input type="hidden" name="tipo" value="custo">
+      <label>Custo Fixo (R$)</label>
+      <input type="number" step="0.01" name="cf" placeholder="Ex: 5000.00" required>
+      <label>Custo Variável por Saca (R$)</label>
+      <input type="number" step="0.01" name="cv" placeholder="Ex: 12.50" required>
+      <label>Preço de Venda por Saca (R$)</label>
+      <input type="number" step="0.01" name="pv" placeholder="Ex: 85.00" required>
+      <label>Sacas Produzidas</label>
+      <input type="number" step="0.01" name="sacas" placeholder="Ex: 300" required>
+      <button type="submit">Calcular</button>
+    </form>
+  </div>
+
+  {% if resultado %}
+  <div class="resultados-section">
+    <h3>Histórico de cálculos</h3>
+    {% for item in resultado %}
+    <div class="res-card">
+      <div class="res-card-header">
+        📊 Cálculo <span class="badge">#{{ item.id }}</span>
+      </div>
+      <div class="res-card-body">
+        <div class="res-stats">
+          <div class="res-stat">
+            <div class="stat-label">Custo Fixo</div>
+            <div class="stat-value">R$ {{ item.custo_fixo }}</div>
+          </div>
+          <div class="res-stat">
+            <div class="stat-label">Custo Variável</div>
+            <div class="stat-value">R$ {{ item.custo_variavel }}</div>
+          </div>
+          <div class="res-stat">
+            <div class="stat-label">Preço de Venda</div>
+            <div class="stat-value">R$ {{ item.preco_venda }}</div>
+          </div>
+          <div class="res-stat">
+            <div class="stat-label">Sacas</div>
+            <div class="stat-value">{{ item.sacas }}</div>
+          </div>
+          <div class="res-stat destaque">
+            <div class="stat-label">Custo Total</div>
+            <div class="stat-value">R$ {{ item.custo_total }}</div>
+          </div>
+          <div class="res-stat verde">
+            <div class="stat-label">Ponto de Equilíbrio</div>
+            <div class="stat-value">{{ item.ponto_equilibrio }} sacas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
